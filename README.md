@@ -56,7 +56,7 @@ https://github.com/user-attachments/assets/71e847da-4b04-443f-9d97-f764fa97a007
 
 ### Step 3: Add the component
 
-In your ESPhome YAML configuration, add this Git repository as an external component (e.g. below captive portal):
+In your ESPHome YAML configuration, add this Git repository as an external component (e.g. below captive portal):
 
 ```yaml
 external_components:
@@ -208,7 +208,7 @@ This exposes the following services:
 
 Note that logical addresses are **subject to change** and so the send_to_* variants are more stable options, depending on your devices and needs:
 - OSD name is stable, if the device provides it, and as long as it isn't changed by device settings.
-- Phyiscal address is based on the phyiscal ports that your devices are plugged into. It is stable if and only if you leave devices you care about plugged into the same ports.
+- Physical address is based on the physical ports that your devices are plugged into. It is stable if and only if you leave devices you care about plugged into the same ports.
 - Vendor ID + Device Type is always stable, assuming you only have one matching device in your HDMI tree.
 
 **Example HA service call** (Developer Tools > Services):
@@ -437,7 +437,7 @@ Each device requires a `match:` block with at least one criterion. All criteria 
 | `osd_name` | string | Match by the device's on-screen display name | As long as it's not changed in device settings (if applicable.) Not reported by all devices. | Maybe? |
 | `vendor_id` | int | Match by 24-bit vendor ID (e.g. `0x080046`) | Never changes | Depends on your devices |
 | `device_type` | enum | Match by device type: `tv`, `recording_device`, `tuner`, `playback_device`, `audio_system`, `other` | Never changes | Depends on your devices |
-| `physical_address` | int | Match by 16-bit HDMI topology address (e.g. `0x2000`) | Changes if/when you move it to a different plug | Always unquie |
+| `physical_address` | int | Match by 16-bit HDMI topology address (e.g. `0x2000`) | Changes if/when you move it to a different plug | Always unique |
 
 #### Power switch
 
